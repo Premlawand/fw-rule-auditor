@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fw-rule-auditor"
+version = "0.1.0"
+description = "Audit iptables and Cisco ACL rule sets: any/any allows, risky services exposed to the internet, shadowed and redundant rules, default-accept policies."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Prem Lawand" }]
+requires-python = ">=3.9"
+keywords = ["firewall", "iptables", "cisco", "acl", "network-security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.scripts]
+fw-rule-auditor = "fw_rule_auditor.cli:main"
+
+[tool.setuptools]
+packages = ["fw_rule_auditor"]

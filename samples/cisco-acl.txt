@@ -1,0 +1,19 @@
+! Edge router - inbound ACL on Gi0/0 (sample)
+ip access-list extended OUTSIDE-IN
+ 10 permit tcp any host 192.0.2.10 eq www 443
+ 20 permit tcp any host 192.0.2.25 eq smtp
+ 30 permit tcp any 192.0.2.0 0.0.0.255 eq 23
+ 40 deny   tcp host 198.51.100.9 host 192.0.2.10 eq www
+ 50 permit udp any any eq domain
+ 60 permit tcp 0.0.0.0 127.255.255.255 any eq 3389
+ 70 permit ip any any
+ 80 deny   ip any any log
+!
+access-list 110 permit tcp 10.10.0.0 0.0.255.255 host 10.20.0.5 eq 1433
+access-list 110 permit tcp 10.10.1.0 0.0.0.255 host 10.20.0.5 eq 1433
+access-list 110 deny ip any any log
+!
+! ASA style (subnet masks)
+access-list DMZ-IN extended permit tcp 172.16.5.0 255.255.255.0 host 172.16.9.20 eq 5432
+access-list DMZ-IN extended permit tcp any host 172.16.9.20 eq 6379
+access-list DMZ-IN extended deny ip any any log
