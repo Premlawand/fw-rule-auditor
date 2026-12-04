@@ -9,7 +9,7 @@ description = "Audit iptables and Cisco ACL rule sets: any/any allows, risky ser
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Prem Lawand" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["firewall", "iptables", "cisco", "acl", "network-security"]
 classifiers = [
   "Programming Language :: Python :: 3",
